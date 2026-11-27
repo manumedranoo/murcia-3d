@@ -86,10 +86,18 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-body); f
 dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
 dt { color: var(--muted); font-size: 12.5px; }
 dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13px; font-variant-numeric: tabular-nums; }
+.photo { position: relative; margin: -2px -4px 0; border-radius: 8px; overflow: hidden; background: var(--chip); aspect-ratio: 4 / 3; max-width: 100%; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo .ph-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; color: var(--muted); font-size: 12.5px; }
+.photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 10px 6px; font-size: 11px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.card { max-height: calc(100% - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
 .card a.ext { color: var(--accent); font-weight: 700; font-size: 13px; text-decoration: none; }
 .card a.ext:hover { text-decoration: underline; }
 
 @media (max-width: 640px) {
+  .photo { aspect-ratio: 16 / 9; }
+  .card { max-height: 52%; }
   .panel { top: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); width: auto; max-height: 42%; padding: 12px; gap: 10px; }
   .brand p, .foot { display: none; }
   .card { left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); width: auto; }
@@ -257,14 +265,23 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
   const USO = Object.fromEntries(MODES.uso.cats.map(([k, , l]) => [k, l]));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const card = document.getElementById("card");
-  function showCard(html) { card.innerHTML = html; card.hidden = false; card.querySelector(".close").onclick = () => { card.hidden = true; }; }
+  function showCard(html) { card.innerHTML = html; card.hidden = false; card.querySelector(".close").onclick = () => { card.hidden = true; if (window.__map && window.__map.getLayer("edif-sel")) window.__map.setFilter("edif-sel", ["==", ["get", "rc"], ""]); }; }
 
-  function buildingCard(p, secc) {
+  function buildingCard(p, secc, lngLat) {
     const rc = String(p.rc || "");
+    const foto = rc.length >= 14 ? `https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=${encodeURIComponent(rc.slice(0, 14))}` : null;
+    const sv = lngLat ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lngLat.lat.toFixed(6)},${lngLat.lng.toFixed(6)}` : null;
     const url = rc.length >= 14 ? `https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=${rc.slice(0, 7)}&rc2=${rc.slice(7, 14)}` : null;
     const plErr = p.pl_err ? ` <span title="El Catastro indica ${p.pl_err} plantas, probablemente un error">(dato dudoso)</span>` : "";
     return `<div class="card-head"><div><h2>${esc(USO[p.uso] || "Edificio")}</h2><div class="sub">Ref. catastral ${esc(rc)}</div></div>
       <button class="close" aria-label="Cerrar ficha">×</button></div>
+      <figure class="photo">
+        ${foto ? `<span class="ph-msg">Cargando foto de la fachada…</span>
+        <img src="${foto}" alt="Fachada del edificio con referencia ${esc(rc)}" referrerpolicy="no-referrer"
+          onload="this.previousElementSibling.remove()"
+          onerror="const f = this.parentNode; this.remove(); f.querySelector('figcaption').remove(); f.querySelector('.ph-msg').textContent = 'No se ha podido cargar la foto del Catastro. Prueba con Street View.'">
+        <figcaption>Foto de fachada · Catastro</figcaption>` : `<span class="ph-msg">Sin foto disponible</span>`}
+      </figure>
       <dl>
         <dt>Año</dt><dd>${p.anio ?? "—"}</dd>
         <dt>Plantas (esta parte)</dt><dd>${p.pl || "—"}${plErr}</dd>
@@ -275,7 +292,10 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         <dt>Renta/hogar sección</dt><dd>${fmtE(p.renta_h)}</dd>
         ${secc ? `<dt>Evolución 2020–2024</dt><dd>${secc}</dd>` : ""}
       </dl>
-      ${url ? `<a class="ext" href="${url}" target="_blank" rel="noopener">Ver en la Sede del Catastro ↗</a>` : ""}`;
+      <div class="links">
+        ${sv ? `<a class="ext" href="${sv}" target="_blank" rel="noopener">Ver en Street View ↗</a>` : ""}
+        ${url ? `<a class="ext" href="${url}" target="_blank" rel="noopener">Ficha del Catastro ↗</a>` : ""}
+      </div>`;
   }
 
   function seccCard(p) {
@@ -329,6 +349,11 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       map.addLayer({ id: "edif", type: "fill-extrusion", source: "edificios", "source-layer": "edificios", minzoom: 14,
         paint: { "fill-extrusion-color": colorExpr(mode), "fill-extrusion-height": ["+", 0.9, ["*", ["max", ["to-number", ["get", "pl"], 1], 1], 3.1]],
                  "fill-extrusion-base": 0, "fill-extrusion-opacity": 1, "fill-extrusion-vertical-gradient": true } });
+
+      map.addLayer({ id: "edif-sel", type: "fill-extrusion", source: "edificios", "source-layer": "edificios", minzoom: 14,
+        filter: ["==", ["get", "rc"], ""],
+        paint: { "fill-extrusion-color": "#e8762b", "fill-extrusion-height": ["+", 1.2, ["*", ["max", ["to-number", ["get", "pl"], 1], 1], 3.1]],
+                 "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95 } });
 
       // Luz de tarde desde el suroeste, cielo y bruma en el horizonte
       map.setLight({ anchor: "map", position: [1.4, 215, 40], color: "#fff4e3", intensity: 0.42 });
@@ -399,8 +424,16 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
           const ch = (s.properties.neta_pers_2024 / s.properties.neta_pers_2020 - 1) * 100;
           evo = (ch >= 0 ? "+" : "") + ch.toFixed(1).replace(".", ",") + " %";
         }
-        showCard(buildingCard(b.properties, evo)); return;
+        showCard(buildingCard(b.properties, evo, e.lngLat));
+        map.setFilter("edif-sel", ["==", ["get", "rc"], String(b.properties.rc)]);
+        // Vuela hasta el edificio
+        const cam = { center: e.lngLat, zoom: Math.max(map.getZoom(), 18), pitch: 62, bearing: map.getBearing(),
+                      padding: window.innerWidth > 640 ? { right: 300, left: 0, top: 0, bottom: 0 } : { top: 0, bottom: Math.round(window.innerHeight * 0.3), left: 0, right: 0 } };
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) map.jumpTo(cam);
+        else map.flyTo({ ...cam, duration: 1800, curve: 1.3, essential: true });
+        return;
       }
+      map.setFilter("edif-sel", ["==", ["get", "rc"], ""]);
       const s = map.queryRenderedFeatures(e.point, { layers: ["secc-fill"] })[0];
       if (s) showCard(seccCard(s.properties)); else card.hidden = true;
     });
