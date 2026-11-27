@@ -302,7 +302,20 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
   const card = document.getElementById("card");
   const SECC = {};   // datos de cada sección censal, por código INE
   const fmtM2 = (n, d = 0) => n == null ? "—" : Number(n).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }) + " €/m²";
-  function showCard(html) { card.innerHTML = html; card.hidden = false; card.querySelector(".close").onclick = () => { card.hidden = true; if (window.__map && window.__map.getLayer("edif-sel")) window.__map.setFilter("edif-sel", ["==", ["get", "rc"], ""]); }; }
+  function showCard(html) { card.innerHTML = html; card.hidden = false; card.querySelector(".close").onclick = () => cerrarFicha(); }
+  // Cierra la ficha; si se había acercado a un edificio, vuelve a la vista de antes
+  let vistaAntes = null;
+  function cerrarFicha() {
+    card.hidden = true;
+    const map = window.__map; if (!map) return;
+    if (map.getLayer("edif-sel")) map.setFilter("edif-sel", ["==", ["get", "rc"], ""]);
+    if (vistaAntes) {
+      const v = vistaAntes; vistaAntes = null;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) map.jumpTo(v);
+      else map.flyTo({ ...v, duration: 1500, curve: 1.3, essential: true });
+    }
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) cerrarFicha(); });
 
   function buildingCard(p, secc, lngLat) {
     const rc = String(p.rc || "");
@@ -487,13 +500,17 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         }
         showCard(buildingCard(b.properties, evo, e.lngLat));
         map.setFilter("edif-sel", ["==", ["get", "rc"], String(b.properties.rc)]);
-        // Vuela hasta el edificio
+        // Guarda la vista original (solo la primera vez) y vuela hasta el edificio
+        if (!vistaAntes) vistaAntes = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), padding: map.getPadding() };
         const cam = { center: e.lngLat, zoom: Math.max(map.getZoom(), 18), pitch: 62, bearing: map.getBearing(),
                       padding: window.innerWidth > 640 ? { right: 300, left: 0, top: 0, bottom: 0 } : { top: 0, bottom: Math.round(window.innerHeight * 0.3), left: 0, right: 0 } };
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) map.jumpTo(cam);
         else map.flyTo({ ...cam, duration: 1800, curve: 1.3, essential: true });
         return;
       }
+      // Clic fuera de un edificio: si había uno abierto, se cierra y vuelve la vista de antes
+      if (vistaAntes && !card.hidden) { cerrarFicha(); return; }
+      vistaAntes = null;
       map.setFilter("edif-sel", ["==", ["get", "rc"], ""]);
       const s = map.queryRenderedFeatures(e.point, { layers: ["secc-fill"] })[0];
       if (s) showCard(seccCard(s.properties)); else card.hidden = true;
