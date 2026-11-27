@@ -14,7 +14,15 @@
 
 Una sección (de 387) no tiene dato de renta en 2024 (el INE lo oculta por secreto estadístico o la sección es nueva).
 
+## Precios de vivienda (añadidos el 27/11/2026)
+| Dato | Detalle | Fuente |
+|---|---|---|
+| Alquiler | Mediana €/m² al mes y alquiler mensual típico por sección censal, 2024 y 2020 (vivienda colectiva; si no hay dato, unifamiliar) | Ministerio de Vivienda (MIVAU), SERPAVI 2011-2024, contratos declarados a Hacienda (https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/2026-03_09_bd_SERPAVI_2011-2024%20-%20DEFINITIVO%20WEB_v2.xlsx) |
+| Venta | Precio medio €/m² de compraventas de vivienda en los últimos 12 meses, por código postal | Consejo General del Notariado, buscador de precio de vivienda (https://www.penotariado.com/inmobiliario/buscador-precio-vivienda). No tiene descarga: los 49 valores se copiaron a mano el 27/11/2026 en `datos/venta_cp_notariado.json` |
+| Código postal de cada sección | Código postal mayoritario entre las calles de la sección | INE, callejero del censo electoral (enero 2026) |
+
+Campos nuevos en `secciones_renta.geojson`: `alq_m2`, `alq_m2_20`, `alq_mes` (€), `alq_n` (nº de contratos), `alq_tipo`, `cp`, `venta_m2`. En los edificios: `alq_m2` y `venta_m2` (los de su sección). El código postal 30331 (una sección) no tiene dato de venta.
+Se generan con `scripts/03_precios.py`.
+
 ## Pendiente
-- Edificios con número de plantas (Catastro INSPIRE): su servidor rechaza descargas desde la nube.
 - Límites de barrios y pedanías.
-- Precios de vivienda.

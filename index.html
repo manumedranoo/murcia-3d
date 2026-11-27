@@ -146,6 +146,8 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     <div class="chips" role="group" aria-labelledby="lbl-color">
       <button class="chip mode" id="m-natural" data-mode="natural" aria-pressed="true">Natural</button>
       <button class="chip mode" id="m-renta" data-mode="renta" aria-pressed="false">Renta</button>
+      <button class="chip mode" id="m-alquiler" data-mode="alquiler" aria-pressed="false">Alquiler</button>
+      <button class="chip mode" id="m-venta" data-mode="venta" aria-pressed="false">Venta</button>
       <button class="chip mode" id="m-anio" data-mode="anio" aria-pressed="false">Año</button>
       <button class="chip mode" id="m-uso" data-mode="uso" aria-pressed="false">Uso</button>
       <button class="chip mode" id="m-plantas" data-mode="plantas" aria-pressed="false">Plantas</button>
@@ -159,14 +161,16 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
   </div>
 
   <div class="group">
-    <label class="toggle"><input type="checkbox" id="t-secc" checked> Renta por sección (vista lejana)</label>
+    <label class="toggle"><input type="checkbox" id="t-secc" checked> Datos por sección (vista lejana)</label>
     <label class="toggle" id="t-terr-wrap"><input type="checkbox" id="t-terr" checked> Relieve del terreno</label>
     <span class="status" id="status">Cargando edificios…</span>
   </div>
 
   <div class="foot">
     Datos: <a href="https://www.catastro.hacienda.gob.es/webinspire/index.html" target="_blank" rel="noopener">Catastro INSPIRE</a> (nov. 2025) ·
-    <a href="https://www.ine.es/dynt3/inebase/index.htm?padre=12385" target="_blank" rel="noopener">INE, Atlas de renta</a> (2024).
+    <a href="https://www.ine.es/dynt3/inebase/index.htm?padre=12385" target="_blank" rel="noopener">INE, Atlas de renta</a> (2024) ·
+    <a href="https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi" target="_blank" rel="noopener">MIVAU, SERPAVI</a> (alquiler 2024) ·
+    <a href="https://www.penotariado.com/inmobiliario/buscador-precio-vivienda" target="_blank" rel="noopener">Notariado</a> (venta, últimos 12 meses).
     <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">Ortofoto PNOA</a> © IGN. Altura estimada por plantas.
   </div>
   </div>
@@ -193,10 +197,22 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       note: "Fachadas en tonos habituales de la ciudad. Las naves industriales y agrícolas, en gris. Usa los otros modos para ver datos."
     },
     renta: {
-      title: "Renta neta por persona, 2024", prop: "renta_p",
+      title: "Renta neta por persona, 2024", prop: "renta_p", seccProp: "neta_pers_2024",
       stops: [[0, "#f2e6c9"], [10000, "#e8c58f"], [12500, "#d99c5f"], [15000, "#c06f3f"], [18000, "#93492f"], [22000, "#5e2f2a"], [27000, "#2f1b24"]],
       labels: ["Menos de 10.000 €", "10.000 – 12.500 €", "12.500 – 15.000 €", "15.000 – 18.000 €", "18.000 – 22.000 €", "22.000 – 27.000 €", "27.000 € o más"],
       note: "Cada edificio toma la renta de su sección censal. Mediana de Murcia: 13.636 €."
+    },
+    alquiler: {
+      title: "Alquiler, €/m² al mes (2024)", prop: "alq_m2", seccProp: "alq_m2",
+      stops: [[0, "#eef0d9"], [4, "#cfe0b8"], [5, "#9ccaa5"], [6, "#5fae9b"], [7, "#2f8a8f"], [8, "#215f7a"], [9, "#1d3557"]],
+      labels: ["Menos de 4 €", "4 – 5 €", "5 – 6 €", "6 – 7 €", "7 – 8 €", "8 – 9 €", "9 € o más"],
+      note: "Mediana del alquiler de vivienda por metro cuadrado en cada sección censal, según los contratos declarados a Hacienda (SERPAVI, Ministerio de Vivienda). Un piso de 90 m² a 6 €/m² son 540 € al mes."
+    },
+    venta: {
+      title: "Precio de venta, €/m²", prop: "venta_m2", seccProp: "venta_m2",
+      stops: [[0, "#f6e8e3"], [800, "#efc6b6"], [1100, "#e09d8a"], [1400, "#c97366"], [1700, "#a94f55"], [2000, "#7e3349"], [2300, "#4c2040"]],
+      labels: ["Menos de 800 €", "800 – 1.100 €", "1.100 – 1.400 €", "1.400 – 1.700 €", "1.700 – 2.000 €", "2.000 – 2.300 €", "2.300 € o más"],
+      note: "Precio medio por metro cuadrado de las compraventas de vivienda ante notario en los últimos 12 meses, por código postal (Notariado). Media del municipio: 1.511 €/m²."
     },
     anio: {
       title: "Año de construcción", prop: "anio",
@@ -284,6 +300,8 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
   const USO = Object.fromEntries(MODES.uso.cats.map(([k, , l]) => [k, l]));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const card = document.getElementById("card");
+  const SECC = {};   // datos de cada sección censal, por código INE
+  const fmtM2 = (n, d = 0) => n == null ? "—" : Number(n).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }) + " €/m²";
   function showCard(html) { card.innerHTML = html; card.hidden = false; card.querySelector(".close").onclick = () => { card.hidden = true; if (window.__map && window.__map.getLayer("edif-sel")) window.__map.setFilter("edif-sel", ["==", ["get", "rc"], ""]); }; }
 
   function buildingCard(p, secc, lngLat) {
@@ -291,6 +309,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     const foto = rc.length >= 14 ? `https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=${encodeURIComponent(rc.slice(0, 14))}` : null;
     const sv = lngLat ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lngLat.lat.toFixed(6)},${lngLat.lng.toFixed(6)}` : null;
     const url = rc.length >= 14 ? `https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=${rc.slice(0, 7)}&rc2=${rc.slice(7, 14)}` : null;
+    const s = SECC[p.secc] || {};
     const plErr = p.pl_err ? ` <span title="El Catastro indica ${p.pl_err} plantas, probablemente un error">(dato dudoso)</span>` : "";
     return `<div class="card-head"><div><h2>${esc(USO[p.uso] || "Edificio")}</h2><div class="sub">Ref. catastral ${esc(rc)}</div></div>
       <button class="close" aria-label="Cerrar ficha">×</button></div>
@@ -310,6 +329,9 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         <dt>Renta/persona sección</dt><dd>${fmtE(p.renta_p)}</dd>
         <dt>Renta/hogar sección</dt><dd>${fmtE(p.renta_h)}</dd>
         ${secc ? `<dt>Evolución 2020–2024</dt><dd>${secc}</dd>` : ""}
+        <dt>Alquiler sección (2024)</dt><dd>${p.alq_m2 != null ? fmtM2(p.alq_m2, 1) + "/mes" : "—"}</dd>
+        ${s.alq_mes ? `<dt>Alquiler mensual típico</dt><dd>${fmtE(s.alq_mes)}</dd>` : ""}
+        <dt>Venta${s.cp ? " (CP " + esc(s.cp) + ")" : ""}</dt><dd>${fmtM2(p.venta_m2)}</dd>
       </dl>
       <div class="links">
         ${sv ? `<a class="ext" href="${sv}" target="_blank" rel="noopener">Ver en Street View ↗</a>` : ""}
@@ -327,6 +349,10 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         <dt>Variación</dt><dd>${ch == null ? "—" : (ch >= 0 ? "+" : "") + ch.toFixed(1).replace(".", ",") + " %"}</dd>
         <dt>Renta neta/hogar 2024</dt><dd>${fmtE(p.neta_hogar_2024)}</dd>
         <dt>Mediana por unidad de consumo</dt><dd>${fmtE(p.mediana_uc_2024)}</dd>
+        <dt>Alquiler 2024</dt><dd>${p.alq_m2 != null ? fmtM2(p.alq_m2, 1) + "/mes" + (p.alq_tipo ? " (unifamiliar)" : "") : "—"}</dd>
+        ${p.alq_m2_20 ? `<dt>Alquiler 2020</dt><dd>${fmtM2(p.alq_m2_20, 1)}/mes</dd>` : ""}
+        ${p.alq_mes ? `<dt>Alquiler mensual típico</dt><dd>${fmtE(p.alq_mes)}</dd>` : ""}
+        <dt>Venta (CP ${esc(p.cp || "—")})</dt><dd>${fmtM2(p.venta_m2)}</dd>
       </dl>`;
   }
 
@@ -371,6 +397,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       }
 
       map.addSource("secciones", { type: "geojson", data: "data/secciones_renta.geojson" });
+      fetch("data/secciones_renta.geojson").then(r => r.json()).then(g => g.features.forEach(f => { SECC[f.properties.CUSEC] = f.properties; })).catch(() => {});
       map.addLayer({ id: "secc-fill", type: "fill", source: "secciones",
         paint: { "fill-color": colorExpr("renta", "neta_pers_2024") } }, firstLabel);
       map.addLayer({ id: "secc-line", type: "line", source: "secciones",
@@ -417,14 +444,16 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       b.addEventListener("click", () => setBase(b.dataset.base));
     });
 
-    // La renta por sección se ve en vista lejana; de cerca solo en el modo Renta
+    // Los datos por sección se ven en vista lejana; de cerca solo en Renta, Alquiler y Venta
     function updateSecc() {
       if (!map.getLayer("secc-fill")) return;
       const show = document.getElementById("t-secc").checked;
       ["secc-fill", "secc-line"].forEach(id => map.setLayoutProperty(id, "visibility", show ? "visible" : "none"));
-      const near = mode === "renta" ? 0.3 : 0;
+      const data = !!MODES[mode].seccProp;
+      map.setPaintProperty("secc-fill", "fill-color", data ? colorExpr(mode, MODES[mode].seccProp) : colorExpr("renta", "neta_pers_2024"));
+      const near = data ? 0.3 : 0;
       map.setPaintProperty("secc-fill", "fill-opacity", ["interpolate", ["linear"], ["zoom"], 12, 0.75, 13.8, 0.55, 14.3, near]);
-      map.setPaintProperty("secc-line", "line-opacity", ["interpolate", ["linear"], ["zoom"], 12, 0.7, 14.3, mode === "renta" ? 0.6 : 0.15]);
+      map.setPaintProperty("secc-line", "line-opacity", ["interpolate", ["linear"], ["zoom"], 12, 0.7, 14.3, data ? 0.6 : 0.15]);
     }
 
     // Cambiar modo de color
