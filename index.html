@@ -49,6 +49,17 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-body); f
   display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.12);
 }
 .brand { display: flex; flex-direction: column; gap: 2px; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.panel-body { display: flex; flex-direction: column; gap: 14px; }
+.panel-toggle { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; }
+.panel-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.panel-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel-toggle svg { transition: transform .2s ease; }
+.panel.collapsed { width: auto; gap: 0; }
+.panel.collapsed .panel-body, .panel.collapsed .brand p { display: none; }
+.panel.collapsed .panel-toggle svg { transform: rotate(180deg); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .panel-toggle svg { transition: none; } }
 .brand h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; text-wrap: balance; }
 .brand p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
@@ -111,10 +122,17 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
 
 <aside class="panel" aria-label="Controles del mapa">
   <div class="brand">
-    <h1>Murcia 3D</h1>
+    <div class="brand-row">
+      <h1>Murcia 3D</h1>
+      <button class="panel-toggle" id="panel-toggle" aria-expanded="true" aria-controls="panel-body" title="Ocultar panel">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sr">Ocultar panel</span>
+      </button>
+    </div>
     <p>Los 81.608 edificios del Catastro con su altura real, sobre la renta media de cada sección censal.</p>
   </div>
 
+  <div class="panel-body" id="panel-body">
   <div class="group">
     <span class="label" id="lbl-base">Fondo</span>
     <div class="chips" role="group" aria-labelledby="lbl-base">
@@ -150,6 +168,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     Datos: <a href="https://www.catastro.hacienda.gob.es/webinspire/index.html" target="_blank" rel="noopener">Catastro INSPIRE</a> (nov. 2025) ·
     <a href="https://www.ine.es/dynt3/inebase/index.htm?padre=12385" target="_blank" rel="noopener">INE, Atlas de renta</a> (2024).
     <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">Ortofoto PNOA</a> © IGN. Altura estimada por plantas.
+  </div>
   </div>
 </aside>
 
@@ -310,6 +329,19 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         <dt>Mediana por unidad de consumo</dt><dd>${fmtE(p.mediana_uc_2024)}</dd>
       </dl>`;
   }
+
+  // ---------- Panel plegable ----------
+  const panel = document.querySelector(".panel"), ptog = document.getElementById("panel-toggle");
+  function setPanel(open) {
+    panel.classList.toggle("collapsed", !open);
+    ptog.setAttribute("aria-expanded", String(open));
+    const t = open ? "Ocultar panel" : "Mostrar panel";
+    ptog.title = t; ptog.querySelector(".sr").textContent = t;
+    try { localStorage.setItem("panel-abierto", open ? "1" : "0"); } catch (e) {}
+  }
+  let saved = null; try { saved = localStorage.getItem("panel-abierto"); } catch (e) {}
+  setPanel(saved ? saved === "1" : window.innerWidth > 640);
+  ptog.addEventListener("click", () => setPanel(panel.classList.contains("collapsed")));
 
   // ---------- Mapa ----------
   const modeFromHash = () => (location.hash || "").slice(1);
