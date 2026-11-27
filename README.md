@@ -11,6 +11,7 @@ Abre el mapa con un color concreto añadiendo `#renta`, `#anio`, `#uso` o `#plan
 ## Datos
 - Edificios: Dirección General del Catastro, INSPIRE Buildings (noviembre de 2025).
 - Renta: INE, Atlas de distribución de renta de los hogares (2024 y 2020), y contornos de secciones censales a 1-1-2024.
+- Foto aérea: PNOA © Instituto Geográfico Nacional (CC BY 4.0).
 - Mapa base: OpenFreeMap / © OpenStreetMap. Relieve: Mapzen / AWS Terrain Tiles.
 
 Detalle de campos en [FUENTES.md](FUENTES.md). Los scripts que preparan los datos están en `scripts/`.
