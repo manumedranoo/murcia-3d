@@ -189,6 +189,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
 
   // ---------- Paletas ----------
   const NODATA = "#b9bfba";
+  const NORESID = "#e2dfd8";   // edificios no residenciales en los modos de precio
   // Tonos de fachada habituales en Murcia: enfoscados claros, ocres, ladrillo y piedra
   const FACHADAS = ["#e9dfcc", "#efe7d8", "#dcc7a6", "#e4d0b2", "#d2b893", "#f2eee6", "#cbab86", "#dfd5c4", "#c99f7c", "#e6d9bf"];
   const MODES = {
@@ -203,13 +204,13 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       note: "Cada edificio toma la renta de su sección censal. Mediana de Murcia: 13.636 €."
     },
     alquiler: {
-      title: "Alquiler, €/m² al mes (2024)", prop: "alq_m2", seccProp: "alq_m2",
+      title: "Alquiler, €/m² al mes (2024)", prop: "alq_m2", seccProp: "alq_m2", resid: true,
       stops: [[0, "#eef0d9"], [4, "#cfe0b8"], [5, "#9ccaa5"], [6, "#5fae9b"], [7, "#2f8a8f"], [8, "#215f7a"], [9, "#1d3557"]],
       labels: ["Menos de 4 €", "4 – 5 €", "5 – 6 €", "6 – 7 €", "7 – 8 €", "8 – 9 €", "9 € o más"],
       note: "Mediana del alquiler de vivienda por metro cuadrado en cada sección censal, según los contratos declarados a Hacienda (SERPAVI, Ministerio de Vivienda). Un piso de 90 m² a 6 €/m² son 540 € al mes."
     },
     venta: {
-      title: "Precio de venta, €/m²", prop: "venta_m2", seccProp: "venta_m2",
+      title: "Precio de venta, €/m²", prop: "venta_m2", seccProp: "venta_m2", resid: true,
       stops: [[0, "#f6e8e3"], [800, "#efc6b6"], [1100, "#e09d8a"], [1400, "#c97366"], [1700, "#a94f55"], [2000, "#7e3349"], [2300, "#4c2040"]],
       labels: ["Menos de 800 €", "800 – 1.100 €", "1.100 – 1.400 €", "1.400 – 1.700 €", "1.700 – 2.000 €", "2.000 – 2.300 €", "2.300 € o más"],
       note: "Precio medio por metro cuadrado de las compraventas de vivienda ante notario en los últimos 12 meses, por código postal (Notariado). Media del municipio: 1.511 €/m²."
@@ -247,7 +248,9 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     }
     const step = ["step", ["to-number", ["get", prop], -1], NODATA];
     m.stops.forEach(([v, c]) => step.push(v, c));
-    return ["case", ["has", prop], step, NODATA];
+    const e = ["case", ["has", prop], step, NODATA];
+    // Precios de vivienda: solo en edificios de uso residencial
+    return (m.resid && !propOverride) ? ["case", ["==", ["get", "uso"], "residential"], e, NORESID] : e;
   }
 
   function renderLegend(mode) {
@@ -260,6 +263,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     }
     const rows = m.cat ? m.cats.map(([, c, l]) => [c, l]) : m.stops.map(([, c], i) => [c, m.labels[i]]);
     rows.push([NODATA, "Sin dato"]);
+    if (m.resid) rows.push([NORESID, "Edificios no residenciales (sin precio)"]);
     document.getElementById("legend").innerHTML = rows.map(([c, l]) =>
       `<div class="legend-row"><span class="sw" style="background:${c}"></span><span>${l}</span></div>`).join("");
   }
@@ -342,9 +346,9 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         <dt>Renta/persona sección</dt><dd>${fmtE(p.renta_p)}</dd>
         <dt>Renta/hogar sección</dt><dd>${fmtE(p.renta_h)}</dd>
         ${secc ? `<dt>Evolución 2020–2024</dt><dd>${secc}</dd>` : ""}
-        <dt>Alquiler sección (2024)</dt><dd>${p.alq_m2 != null ? fmtM2(p.alq_m2, 1) + "/mes" : "—"}</dd>
+        ${p.uso === "residential" ? `<dt>Alquiler sección (2024)</dt><dd>${p.alq_m2 != null ? fmtM2(p.alq_m2, 1) + "/mes" : "—"}</dd>
         ${s.alq_mes ? `<dt>Alquiler mensual típico</dt><dd>${fmtE(s.alq_mes)}</dd>` : ""}
-        <dt>Venta${s.cp ? " (CP " + esc(s.cp) + ")" : ""}</dt><dd>${fmtM2(p.venta_m2)}</dd>
+        <dt>Venta${s.cp ? " (CP " + esc(s.cp) + ")" : ""}</dt><dd>${fmtM2(p.venta_m2)}</dd>` : `<dt>Precio de vivienda</dt><dd>Solo en edificios residenciales</dd>`}
       </dl>
       <div class="links">
         ${sv ? `<a class="ext" href="${sv}" target="_blank" rel="noopener">Ver en Street View ↗</a>` : ""}
