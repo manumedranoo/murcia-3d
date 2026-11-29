@@ -24,5 +24,8 @@ Una sección (de 387) no tiene dato de renta en 2024 (el INE lo oculta por secre
 Campos nuevos en `secciones_renta.geojson`: `alq_m2`, `alq_m2_20`, `alq_mes` (€), `alq_n` (nº de contratos), `alq_tipo`, `cp`, `venta_m2`. En los edificios: `alq_m2` y `venta_m2` (los de su sección). El código postal 30331 (una sección) no tiene dato de venta.
 Se generan con `scripts/03_precios.py`.
 
+## Nombres de edificios (añadidos el 29/11/2026)
+Los edificios representativos (catedral, estadios, hospitales, colegios, iglesias, museos...) llevan su nombre en el campo `nom`, tomado de OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL) con la consulta `datos/consulta_osm.txt` (respuesta en `datos/murcia_osm.json`, 29/11/2026). Se cruzan con las huellas del Catastro en `scripts/04_nombres_osm.py`: gana el polígono más pequeño que contiene el edificio, y los recintos grandes y los puntos solo nombran edificios no residenciales. Unas 690 parcelas tienen nombre.
+
 ## Pendiente
 - Límites de barrios y pedanías.

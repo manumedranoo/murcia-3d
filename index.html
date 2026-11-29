@@ -170,7 +170,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     Datos: <a href="https://www.catastro.hacienda.gob.es/webinspire/index.html" target="_blank" rel="noopener">Catastro INSPIRE</a> (nov. 2025) ·
     <a href="https://www.ine.es/dynt3/inebase/index.htm?padre=12385" target="_blank" rel="noopener">INE, Atlas de renta</a> (2024) ·
     <a href="https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi" target="_blank" rel="noopener">MIVAU, SERPAVI</a> (alquiler 2024) ·
-    <a href="https://www.penotariado.com/inmobiliario/buscador-precio-vivienda" target="_blank" rel="noopener">Notariado</a> (venta, últimos 12 meses).
+    <a href="https://www.penotariado.com/inmobiliario/buscador-precio-vivienda" target="_blank" rel="noopener">Notariado</a> (venta, últimos 12 meses) · Nombres de edificios: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>.
     <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">Ortofoto PNOA</a> © IGN. Altura estimada por plantas.
   </div>
   </div>
@@ -328,7 +328,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     const url = rc.length >= 14 ? `https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=${rc.slice(0, 7)}&rc2=${rc.slice(7, 14)}` : null;
     const s = SECC[p.secc] || {};
     const plErr = p.pl_err ? ` <span title="El Catastro indica ${p.pl_err} plantas, probablemente un error">(dato dudoso)</span>` : "";
-    return `<div class="card-head"><div><h2>${esc(USO[p.uso] || "Edificio")}</h2><div class="sub">Ref. catastral ${esc(rc)}</div></div>
+    return `<div class="card-head"><div><h2>${esc(p.nom || USO[p.uso] || "Edificio")}</h2><div class="sub">${p.nom ? esc(USO[p.uso] || "Edificio") + "<br>" : ""}Ref. catastral ${esc(rc)}</div></div>
       <button class="close" aria-label="Cerrar ficha">×</button></div>
       <figure class="photo">
         ${foto ? `<span class="ph-msg">Cargando foto de la fachada…</span>

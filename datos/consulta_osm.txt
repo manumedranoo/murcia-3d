@@ -1,0 +1,11 @@
+[out:json][timeout:180][bbox:37.716,-1.385,38.118,-0.851];
+(wr["name"]["building"]["building"!~"^(yes|house|residential|apartments|detached|terrace|garage|garages|roof|shed|semidetached_house|farm|hut|industrial|warehouse|commercial|retail|office)$"];
+ nwr["name"]["amenity"~"^(place_of_worship|hospital|university|college|school|townhall|courthouse|theatre|library|police|fire_station|arts_centre|cinema|marketplace|community_centre|prison|clinic|conference_centre|exhibition_centre|bus_station)$"];
+ nwr["name"]["leisure"~"^(stadium|sports_centre|sports_hall)$"];
+ nwr["name"]["tourism"~"^(museum|attraction|hotel|gallery)$"];
+ nwr["name"]["historic"];
+ nwr["name"]["shop"~"^(mall|department_store)$"];
+ nwr["name"]["office"="government"];
+ nwr["name"]["railway"="station"];
+ wr["name"]["building"]["wikidata"];);
+out geom qt;

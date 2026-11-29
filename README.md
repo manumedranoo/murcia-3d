@@ -13,6 +13,7 @@ Abre el mapa con un color concreto añadiendo `#renta`, `#alquiler`, `#venta`, `
 - Renta: INE, Atlas de distribución de renta de los hogares (2024 y 2020), y contornos de secciones censales a 1-1-2024.
 - Alquiler: Ministerio de Vivienda, SERPAVI (2024, por sección censal).
 - Venta: Consejo General del Notariado (últimos 12 meses, por código postal).
+- Nombres de edificios: © OpenStreetMap (ODbL).
 - Foto aérea: PNOA © Instituto Geográfico Nacional (CC BY 4.0).
 - Mapa base: OpenFreeMap / © OpenStreetMap. Relieve: Mapzen / AWS Terrain Tiles.
 
