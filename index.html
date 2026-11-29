@@ -345,7 +345,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         <dt>Sección censal</dt><dd>${esc(p.secc || "—")}</dd>
         <dt>Renta/persona sección</dt><dd>${fmtE(p.renta_p)}</dd>
         <dt>Renta/hogar sección</dt><dd>${fmtE(p.renta_h)}</dd>
-        ${secc ? `<dt>Evolución 2020–2024</dt><dd>${secc}</dd>` : ""}
+        ${secc && p.uso === "residential" ? `<dt>Evolución renta 2020–2024</dt><dd>${secc}</dd>` : ""}
         ${p.uso === "residential" ? `<dt>Alquiler sección (2024)</dt><dd>${p.alq_m2 != null ? fmtM2(p.alq_m2, 1) + "/mes" : "—"}</dd>
         ${s.alq_mes ? `<dt>Alquiler mensual típico</dt><dd>${fmtE(s.alq_mes)}</dd>` : ""}
         <dt>Venta${s.cp ? " (CP " + esc(s.cp) + ")" : ""}</dt><dd>${fmtM2(p.venta_m2)}</dd>` : `<dt>Precio de vivienda</dt><dd>Solo en edificios residenciales</dd>`}
