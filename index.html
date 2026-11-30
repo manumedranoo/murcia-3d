@@ -312,12 +312,81 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
   function cerrarFicha() {
     card.hidden = true;
     const map = window.__map; if (!map) return;
-    if (map.getLayer("edif-sel")) map.setFilter("edif-sel", ["==", ["get", "rc"], ""]);
+    deseleccionar();
     if (vistaAntes) {
       const v = vistaAntes; vistaAntes = null;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) map.jumpTo(v);
-      else map.flyTo({ ...v, duration: 1500, curve: 1.3, essential: true });
+      else map.flyTo({ ...v, duration: 1500, curve: 1.3, easing: suave, essential: true });
     }
+  }
+
+  // ---------- Animación de selección ----------
+  // Todo se anima a mano con requestAnimationFrame cambiando solo la opacidad de la capa de edificios
+  // (propiedad constante, barata) y el "feature-state" del edificio elegido. No obliga a recalcular
+  // las teselas, así que va fluido también en móvil.
+  //   sel: true  → el edificio se oculta en la capa normal y se dibuja opaco en la capa "edif-sel"
+  //   t: 0 → 1   → su color pasa del de la fachada al naranja de selección
+  //   pop        → factor de altura para el rebote
+  const suave = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // ease-in-out cúbica
+  const sinMov = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const OPAC_RESTO = 0.72;   // opacidad del resto de edificios mientras hay uno elegido
+  const fid = rc => ({ source: "edificios", sourceLayer: "edificios", id: rc });
+  let selRc = null, anim = null, popAnim = null;
+  function tween(dur, paso, fin) {
+    const t0 = performance.now(); let id;
+    const f = () => { const t = Math.min(1, (performance.now() - t0) / dur); paso(t); if (t < 1) id = requestAnimationFrame(f); else if (fin) fin(); };
+    id = requestAnimationFrame(f);
+    return { stop: () => cancelAnimationFrame(id) };
+  }
+  // Fundido: el resto de edificios se atenúa y el elegido pasa a naranja (o al revés al soltarlo)
+  function fundido(map, rc, haciaSel, fin) {
+    if (anim) anim.stop();
+    const o0 = map.getPaintProperty("edif", "fill-extrusion-opacity") ?? 1, o1 = haciaSel ? OPAC_RESTO : 1;
+    const c0 = (map.getFeatureState(fid(rc)) || {}).t ?? (haciaSel ? 0 : 1), c1 = haciaSel ? 1 : 0;
+    const poner = t => {
+      map.setPaintProperty("edif", "fill-extrusion-opacity", o0 + (o1 - o0) * t);
+      map.setFeatureState(fid(rc), { t: c0 + (c1 - c0) * t });
+    };
+    const acabar = () => { anim = null; if (fin) fin(); };
+    if (sinMov()) { poner(1); acabar(); return; }
+    anim = tween(haciaSel ? 500 : 380, t => poner(suave(t)), acabar);
+  }
+  // "Pop": el edificio crece (~15 % y al menos un par de metros) y vuelve a su altura con un pequeño rebote
+  function pop(map, rc) {
+    if (popAnim) popAnim.stop();
+    if (sinMov()) return;
+    popAnim = tween(480, t => {
+      const p = t >= 1 ? 1 : 1 + 0.3 * Math.exp(-4 * t) * Math.sin(2.5 * Math.PI * t);
+      map.setFeatureState(fid(rc), { pop: p });
+    }, () => { popAnim = null; });
+  }
+  function seleccionar(map, rc) {
+    if (popAnim) { popAnim.stop(); popAnim = null; }
+    if (selRc && selRc !== rc) map.removeFeatureState(fid(selRc));
+    selRc = rc;
+    map.setFilter("edif-sel", ["==", ["get", "rc"], rc]);
+    map.setFeatureState(fid(rc), { sel: true });
+    fundido(map, rc, true);
+  }
+  function deseleccionar() {
+    const map = window.__map; if (!map || !map.getLayer("edif-sel") || !selRc) return;
+    const rc = selRc; selRc = null;
+    if (popAnim) { popAnim.stop(); popAnim = null; }
+    map.setFeatureState(fid(rc), { pop: 1 });
+    fundido(map, rc, false, () => {
+      map.removeFeatureState(fid(rc));
+      if (!selRc) map.setFilter("edif-sel", ["==", ["get", "rc"], ""]);   // salvo que ya se haya elegido otro
+    });
+  }
+  // Color de la capa de selección: mezcla entre el color del modo actual y el naranja
+  const selColor = m => ["interpolate", ["linear"], ["coalesce", ["feature-state", "t"], 0], 0, colorExpr(m), 1, "#e8762b"];
+  // Centro del edificio (caja de su planta) para que la cámara apunte a él y no al punto exacto del clic
+  function centroEdificio(f, fallback) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const g = f.geometry; if (!g) return fallback;
+    const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+    polys.forEach(pl => (pl[0] || []).forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
+    return isFinite(x0) ? new maplibregl.LngLat((x0 + x1) / 2, (y0 + y1) / 2) : fallback;
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) cerrarFicha(); });
 
@@ -420,16 +489,21 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       map.addLayer({ id: "secc-line", type: "line", source: "secciones",
         paint: { "line-color": "#f7efe2", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.4, 16, 1.4] } }, firstLabel);
 
-      map.addSource("edificios", { type: "vector", url: "pmtiles://data/edificios.pmtiles",
+      map.addSource("edificios", { type: "vector", url: "pmtiles://data/edificios.pmtiles", promoteId: "rc",
         attribution: "Edificios © Dirección General del Catastro · Renta © INE" });
       map.addLayer({ id: "edif", type: "fill-extrusion", source: "edificios", "source-layer": "edificios", minzoom: 14,
-        paint: { "fill-extrusion-color": colorExpr(mode), "fill-extrusion-height": ["+", 0.9, ["*", ["max", ["to-number", ["get", "pl"], 1], 1], 3.1]],
-                 "fill-extrusion-base": 0, "fill-extrusion-opacity": 1, "fill-extrusion-vertical-gradient": true } });
+        paint: { "fill-extrusion-color": colorExpr(mode), // El edificio elegido se aplana aquí (feature-state "sel") porque se dibuja opaco en "edif-sel"
+                 "fill-extrusion-height": ["case", ["boolean", ["feature-state", "sel"], false], 0, ["+", 0.9, ["*", ["max", ["to-number", ["get", "pl"], 1], 1], 3.1]]],
+                 "fill-extrusion-base": 0, "fill-extrusion-opacity": 1, "fill-extrusion-opacity-transition": { duration: 0 },
+                 "fill-extrusion-vertical-gradient": true } });
 
       map.addLayer({ id: "edif-sel", type: "fill-extrusion", source: "edificios", "source-layer": "edificios", minzoom: 14,
         filter: ["==", ["get", "rc"], ""],
-        paint: { "fill-extrusion-color": "#e8762b", "fill-extrusion-height": ["+", 1.2, ["*", ["max", ["to-number", ["get", "pl"], 1], 1], 3.1]],
-                 "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95 } });
+        // Altura × factor "pop" (feature-state) + unos metros extra durante el rebote, para que se note también en casas bajas
+        paint: { "fill-extrusion-color": selColor(mode),
+                 "fill-extrusion-height": ["let", "h", ["+", 0.9, ["*", ["max", ["to-number", ["get", "pl"], 1], 1], 3.1]], "p", ["coalesce", ["feature-state", "pop"], 1],
+                   ["max", 0, ["+", ["*", ["var", "h"], ["var", "p"]], ["*", ["-", ["var", "p"], 1], 12]]]],
+                 "fill-extrusion-base": 0, "fill-extrusion-opacity": 1, "fill-extrusion-vertical-gradient": true } });
 
       // Luz de tarde desde el suroeste, cielo y bruma en el horizonte
       map.setLight({ anchor: "map", position: [1.4, 215, 40], color: "#fff4e3", intensity: 0.42 });
@@ -455,6 +529,10 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       base = bn;
       document.querySelectorAll(".chip.base").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.base === bn)));
       if (map.getLayer("orto")) map.setLayoutProperty("orto", "visibility", bn === "foto" ? "visible" : "none");
+      // Con la foto aérea, los puentes y flechas de sentido del mapa base quedaban pintados encima de la foto
+      // como estructuras sueltas; se ocultan (en el modo Mapa siguen visibles)
+      map.getStyle().layers.filter(l => /^bridge_|^road_one_way_arrow/.test(l.id))
+        .forEach(l => map.setLayoutProperty(l.id, "visibility", bn === "foto" ? "none" : "visible"));
     }
     document.querySelectorAll(".chip.base").forEach(b => {
       if (!online) { b.disabled = true; b.title = "Necesita conexión"; }
@@ -480,6 +558,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       updateSecc();
       renderLegend(m);
       if (map.getLayer("edif")) map.setPaintProperty("edif", "fill-extrusion-color", colorExpr(m));
+      if (map.getLayer("edif-sel")) map.setPaintProperty("edif-sel", "fill-extrusion-color", selColor(m));
       if (location.hash.slice(1) !== m) history.replaceState(null, "", "#" + m);
     }
     document.querySelectorAll(".chip.mode").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
@@ -503,19 +582,33 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
           evo = (ch >= 0 ? "+" : "") + ch.toFixed(1).replace(".", ",") + " %";
         }
         showCard(buildingCard(b.properties, evo, e.lngLat));
-        map.setFilter("edif-sel", ["==", ["get", "rc"], String(b.properties.rc)]);
+        const rc = String(b.properties.rc);
+        seleccionar(map, rc);
         // Guarda la vista original (solo la primera vez) y vuela hasta el edificio
-        if (!vistaAntes) vistaAntes = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), padding: map.getPadding() };
-        const cam = { center: e.lngLat, zoom: Math.max(map.getZoom(), 18), pitch: 62, bearing: map.getBearing(),
-                      padding: window.innerWidth > 640 ? { right: 300, left: 0, top: 0, bottom: 0 } : { top: 0, bottom: Math.round(window.innerHeight * 0.3), left: 0, right: 0 } };
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) map.jumpTo(cam);
-        else map.flyTo({ ...cam, duration: 1800, curve: 1.3, essential: true });
+        const desdeLejos = !vistaAntes;
+        if (desdeLejos) vistaAntes = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), padding: map.getPadding() };
+        // Cuanto más alto el edificio, algo menos de zoom para que quepa entero
+        const alto = Math.max(1, Number(b.properties.pl) || 1) * 3.1;
+        const movil = window.innerWidth <= 640;
+        // En móvil la pantalla es estrecha: algo menos de zoom para ver el edificio con su entorno
+        const zObj = Math.min(18.6, Math.max(17, 18.5 - 0.8 * Math.log2(Math.max(alto, 12) / 12))) - (movil ? 0.9 : 0);
+        const cam = { center: centroEdificio(b, e.lngLat), zoom: Math.max(map.getZoom(), zObj), pitch: 60,
+                      // Al llegar desde la vista general, la cámara gira un poco para dar sensación de vuelo
+                      bearing: map.getBearing() + (desdeLejos ? 22 : 0),
+                      // Deja el edificio en el hueco que no tapa la ficha (a la derecha en escritorio, arriba en móvil)
+                      padding: movil ? { top: card.offsetTop + card.offsetHeight, bottom: 70, left: 0, right: 0 } : { right: 300, left: 0, top: 0, bottom: 0 } };
+        if (sinMov()) { map.jumpTo(cam); return; }
+        // Al llegar, el edificio hace "pop"
+        map.once("moveend", () => { if (selRc === rc) pop(map, rc); });
+        // Lejos: vuelo en arco. Entre edificios cercanos: desplazamiento directo, sin alejarse
+        if (desdeLejos) map.flyTo({ ...cam, duration: 1700, curve: 1.25, easing: suave, essential: true });
+        else map.easeTo({ ...cam, duration: 900, easing: suave, essential: true });
         return;
       }
       // Clic fuera de un edificio: si había uno abierto, se cierra y vuelve la vista de antes
       if (vistaAntes && !card.hidden) { cerrarFicha(); return; }
       vistaAntes = null;
-      map.setFilter("edif-sel", ["==", ["get", "rc"], ""]);
+      deseleccionar();
       const s = map.queryRenderedFeatures(e.point, { layers: ["secc-fill"] })[0];
       if (s) showCard(seccCard(s.properties)); else card.hidden = true;
     });
