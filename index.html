@@ -150,7 +150,6 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       <button class="chip mode" id="m-venta" data-mode="venta" aria-pressed="false">Venta</button>
       <button class="chip mode" id="m-anio" data-mode="anio" aria-pressed="false">Año</button>
       <button class="chip mode" id="m-uso" data-mode="uso" aria-pressed="false">Uso</button>
-      <button class="chip mode" id="m-plantas" data-mode="plantas" aria-pressed="false">Plantas</button>
     </div>
   </div>
 
@@ -225,12 +224,6 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       title: "Uso principal", prop: "uso", cat: true,
       cats: [["residential", "#d9a066", "Residencial"], ["retail", "#c4515a", "Comercial"], ["office", "#5b7fbf", "Oficinas"], ["publicServices", "#6aa56a", "Servicios públicos"], ["industrial", "#8a8f99", "Industrial"], ["agriculture", "#b8b06a", "Agrario"]],
       note: "Uso principal del edificio según el Catastro."
-    },
-    plantas: {
-      title: "Plantas sobre rasante", prop: "pl",
-      stops: [[0, "#e4eadf"], [2, "#bcd3b5"], [3, "#86b39a"], [5, "#4f8d86"], [8, "#2f6278"], [13, "#24345e"]],
-      labels: ["1 planta", "2 plantas", "3 – 4", "5 – 7", "8 – 12", "13 o más"],
-      note: "Cada parte del edificio con su propia altura."
     }
   };
 

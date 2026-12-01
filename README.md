@@ -3,10 +3,10 @@
 Mapa interactivo en 3D del parque de edificios de la ciudad de Murcia, con la renta media de cada sección censal.
 
 - 81.608 edificios del Catastro con su altura (estimada a 3 m por planta).
-- Colorea los edificios por renta de la sección, precio del alquiler, precio de venta, año de construcción, uso o número de plantas.
+- Colorea los edificios por renta de la sección, precio del alquiler, precio de venta, año de construcción o uso.
 - Clic en un edificio o una sección para ver su ficha.
 
-Abre el mapa con un color concreto añadiendo `#renta`, `#alquiler`, `#venta`, `#anio`, `#uso` o `#plantas` a la dirección.
+Abre el mapa con un color concreto añadiendo `#renta`, `#alquiler`, `#venta`, `#anio` o `#uso` a la dirección.
 
 ## Datos
 - Edificios: Dirección General del Catastro, INSPIRE Buildings (noviembre de 2025).
