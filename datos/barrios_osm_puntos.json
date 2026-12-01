@@ -1,0 +1,662 @@
+[
+{
+"name": "El Puntal",
+"place": "suburb",
+"lat": 38.01735,
+"lon": -1.14738
+},
+{
+"name": "Barrio del Progreso",
+"place": "suburb",
+"lat": 37.96494,
+"lon": -1.11937
+},
+{
+"name": "Patiño",
+"place": "suburb",
+"lat": 37.96397,
+"lon": -1.12737
+},
+{
+"name": "Puente Tocinos",
+"place": "suburb",
+"lat": 37.9929,
+"lon": -1.10222
+},
+{
+"name": "Los Garres",
+"place": "suburb",
+"lat": 37.95647,
+"lon": -1.09184
+},
+{
+"name": "Churra",
+"place": "suburb",
+"lat": 38.02107,
+"lon": -1.13537
+},
+{
+"name": "Cabezo de Torres",
+"place": "suburb",
+"lat": 38.02526,
+"lon": -1.12605
+},
+{
+"name": "Guadalupe de Maciascoque",
+"place": "suburb",
+"lat": 37.99992,
+"lon": -1.17291
+},
+{
+"name": "La Raya",
+"place": "suburb",
+"lat": 37.97717,
+"lon": -1.17798
+},
+{
+"name": "Rincón de Seca",
+"place": "suburb",
+"lat": 37.97914,
+"lon": -1.16724
+},
+{
+"name": "Puebla de Soto",
+"place": "suburb",
+"lat": 37.97769,
+"lon": -1.19774
+},
+{
+"name": "Rincón de Beniscornia",
+"place": "suburb",
+"lat": 37.98505,
+"lon": -1.17601
+},
+{
+"name": "Monteagudo",
+"place": "suburb",
+"lat": 38.01893,
+"lon": -1.09773
+},
+{
+"name": "San José de la Vega",
+"place": "suburb",
+"lat": 37.96964,
+"lon": -1.07913
+},
+{
+"name": "Beniaján",
+"place": "suburb",
+"lat": 37.97526,
+"lon": -1.07111
+},
+{
+"name": "Los Dolores",
+"place": "suburb",
+"lat": 37.97694,
+"lon": -1.10515
+},
+{
+"name": "Aljucer",
+"place": "suburb",
+"lat": 37.95575,
+"lon": -1.15292
+},
+{
+"name": "San Ginés",
+"place": "suburb",
+"lat": 37.95353,
+"lon": -1.17626
+},
+{
+"name": "Era Alta",
+"place": "suburb",
+"lat": 37.96669,
+"lon": -1.16813
+},
+{
+"name": "Nonduermas",
+"place": "suburb",
+"lat": 37.97162,
+"lon": -1.17017
+},
+{
+"name": "Agridulce",
+"place": "neighbourhood",
+"lat": 38.00962,
+"lon": -1.17075
+},
+{
+"name": "Finca Señorita",
+"place": "neighbourhood",
+"lat": 38.02537,
+"lon": -1.19074
+},
+{
+"name": "San José de La Montaña",
+"place": "neighbourhood",
+"lat": 37.95858,
+"lon": -1.07764
+},
+{
+"name": "Casillas",
+"place": "suburb",
+"lat": 38.00883,
+"lon": -1.09159
+},
+{
+"name": "Urbanización Mirador de Agridulce",
+"place": "neighbourhood",
+"lat": 38.01551,
+"lon": -1.17751
+},
+{
+"name": "Las Tejeras",
+"place": "neighbourhood",
+"lat": 37.96324,
+"lon": -1.08399
+},
+{
+"name": "Casas del Carril de la Iglesia",
+"place": "neighbourhood",
+"lat": 38.00375,
+"lon": -1.12612
+},
+{
+"name": "Los Cabecicos",
+"place": "neighbourhood",
+"lat": 38.01556,
+"lon": -1.07024
+},
+{
+"name": "Molino de la Olma",
+"place": "neighbourhood",
+"lat": 37.98155,
+"lon": -1.19713
+},
+{
+"name": "Carril de Los Penchos",
+"place": "neighbourhood",
+"lat": 37.99443,
+"lon": -1.15948
+},
+{
+"name": "Casas del Camino de Churra",
+"place": "neighbourhood",
+"lat": 38.003,
+"lon": -1.13333
+},
+{
+"name": "El Castellar",
+"place": "neighbourhood",
+"lat": 38.01241,
+"lon": -1.13344
+},
+{
+"name": "El Secano",
+"place": "neighbourhood",
+"lat": 37.98987,
+"lon": -1.11269
+},
+{
+"name": "Ermita de Burgos",
+"place": "neighbourhood",
+"lat": 37.96508,
+"lon": -1.18351
+},
+{
+"name": "La Arboleja",
+"place": "suburb",
+"lat": 37.98247,
+"lon": -1.15347
+},
+{
+"name": "Los Pedriñanes",
+"place": "neighbourhood",
+"lat": 37.97064,
+"lon": -1.15853
+},
+{
+"name": "Molino Alfatego",
+"place": "neighbourhood",
+"lat": 38.00897,
+"lon": -1.14414
+},
+{
+"name": "Molino del Nelva",
+"place": "neighbourhood",
+"lat": 37.99352,
+"lon": -1.11411
+},
+{
+"name": "San Roque",
+"place": "neighbourhood",
+"lat": 37.99803,
+"lon": -1.08822
+},
+{
+"name": "Torre Molina",
+"place": "neighbourhood",
+"lat": 37.99134,
+"lon": -1.15081
+},
+{
+"name": "Zarandona",
+"place": "suburb",
+"lat": 38.00354,
+"lon": -1.11538
+},
+{
+"name": "La Ñora",
+"place": "suburb",
+"lat": 37.99023,
+"lon": -1.19601
+},
+{
+"name": "Mirador de Agridulce II",
+"place": "neighbourhood",
+"lat": 38.01936,
+"lon": -1.18121
+},
+{
+"name": "La Purísima - Barriomar",
+"place": "neighbourhood",
+"lat": 37.97535,
+"lon": -1.14321
+},
+{
+"name": "Buenos Aires",
+"place": "neighbourhood",
+"lat": 37.97654,
+"lon": -1.12604
+},
+{
+"name": "El Carmen",
+"place": "neighbourhood",
+"lat": 37.97826,
+"lon": -1.13107
+},
+{
+"name": "La Catedral",
+"place": "neighbourhood",
+"lat": 37.98411,
+"lon": -1.1283
+},
+{
+"name": "Espinardo",
+"place": "neighbourhood",
+"lat": 38.00844,
+"lon": -1.15557
+},
+{
+"name": "La Fama",
+"place": "neighbourhood",
+"lat": 37.98891,
+"lon": -1.12264
+},
+{
+"name": "La Flota",
+"place": "neighbourhood",
+"lat": 37.99424,
+"lon": -1.12191
+},
+{
+"name": "Infante Juan Manuel",
+"place": "neighbourhood",
+"lat": 37.97934,
+"lon": -1.12327
+},
+{
+"name": "Nuestra Señora de la Fuensanta",
+"place": "neighbourhood",
+"lat": 37.97635,
+"lon": -1.12294
+},
+{
+"name": "La Paz",
+"place": "neighbourhood",
+"lat": 37.98762,
+"lon": -1.11777
+},
+{
+"name": "San Andrés",
+"place": "neighbourhood",
+"lat": 37.98645,
+"lon": -1.1403
+},
+{
+"name": "San Antolín",
+"place": "neighbourhood",
+"lat": 37.98407,
+"lon": -1.13903
+},
+{
+"name": "San Antón",
+"place": "neighbourhood",
+"lat": 37.99074,
+"lon": -1.14193
+},
+{
+"name": "San Basilio",
+"place": "neighbourhood",
+"lat": 37.99397,
+"lon": -1.1449
+},
+{
+"name": "San Juan",
+"place": "neighbourhood",
+"lat": 37.98396,
+"lon": -1.12329
+},
+{
+"name": "San Lorenzo",
+"place": "neighbourhood",
+"lat": 37.9873,
+"lon": -1.12767
+},
+{
+"name": "San Miguel",
+"place": "neighbourhood",
+"lat": 37.98875,
+"lon": -1.13432
+},
+{
+"name": "San Nicolás",
+"place": "neighbourhood",
+"lat": 37.98627,
+"lon": -1.13537
+},
+{
+"name": "San Pedro",
+"place": "neighbourhood",
+"lat": 37.98429,
+"lon": -1.13341
+},
+{
+"name": "San Pío X",
+"place": "neighbourhood",
+"lat": 37.97261,
+"lon": -1.13533
+},
+{
+"name": "Santa Catalina",
+"place": "neighbourhood",
+"lat": 37.98543,
+"lon": -1.13301
+},
+{
+"name": "Santa Eulalia",
+"place": "neighbourhood",
+"lat": 37.98546,
+"lon": -1.12497
+},
+{
+"name": "Santa María de Gracia",
+"place": "neighbourhood",
+"lat": 37.9942,
+"lon": -1.13939
+},
+{
+"name": "Santiago El Mayor",
+"place": "neighbourhood",
+"lat": 37.97223,
+"lon": -1.12389
+},
+{
+"name": "Vista Alegre",
+"place": "neighbourhood",
+"lat": 37.99564,
+"lon": -1.13083
+},
+{
+"name": "Vistabella",
+"place": "neighbourhood",
+"lat": 37.98368,
+"lon": -1.11779
+},
+{
+"name": "El Ranero",
+"place": "neighbourhood",
+"lat": 37.99851,
+"lon": -1.14688
+},
+{
+"name": "Barrio del Puente de la Muleta",
+"place": "neighbourhood",
+"lat": 38.01579,
+"lon": -1.11256
+},
+{
+"name": "Las Boqueras",
+"place": "neighbourhood",
+"lat": 38.003,
+"lon": -1.11982
+},
+{
+"name": "La Cueva",
+"place": "neighbourhood",
+"lat": 38.02444,
+"lon": -1.08937
+},
+{
+"name": "Los Rectores",
+"place": "neighbourhood",
+"lat": 38.01446,
+"lon": -1.16298
+},
+{
+"name": "El Portón de los Jerónimos",
+"place": "neighbourhood",
+"lat": 37.99459,
+"lon": -1.18931
+},
+{
+"name": "Barrio de Los Caseros",
+"place": "neighbourhood",
+"lat": 37.9749,
+"lon": -1.1756
+},
+{
+"name": "Los Pajareros",
+"place": "neighbourhood",
+"lat": 37.97566,
+"lon": -1.17231
+},
+{
+"name": "La Escudera",
+"place": "neighbourhood",
+"lat": 37.97585,
+"lon": -1.18744
+},
+{
+"name": "Barrio de Los Seanos",
+"place": "neighbourhood",
+"lat": 37.97477,
+"lon": -1.17775
+},
+{
+"name": "Las Lumbreras",
+"place": "neighbourhood",
+"lat": 38.02831,
+"lon": -1.09024
+},
+{
+"name": "María Auxiliadora",
+"place": "neighbourhood",
+"lat": 38.01777,
+"lon": -1.12325
+},
+{
+"name": "La Azacaya",
+"place": "neighbourhood",
+"lat": 37.9826,
+"lon": -1.09311
+},
+{
+"name": "Carril de la Enera",
+"place": "neighbourhood",
+"lat": 37.98005,
+"lon": -1.10045
+},
+{
+"name": "Conjunto Residencial",
+"place": "neighbourhood",
+"lat": 38.02954,
+"lon": -1.16427
+},
+{
+"name": "Los Pujantes",
+"place": "neighbourhood",
+"lat": 37.97872,
+"lon": -1.18518
+},
+{
+"name": "La Generala",
+"place": "neighbourhood",
+"lat": 37.97307,
+"lon": -1.18434
+},
+{
+"name": "Los Pujantes",
+"place": "neighbourhood",
+"lat": 37.9799,
+"lon": -1.1888
+},
+{
+"name": "La Barca",
+"place": "neighbourhood",
+"lat": 37.98148,
+"lon": -1.17636
+},
+{
+"name": "El Jopo",
+"place": "neighbourhood",
+"lat": 37.98578,
+"lon": -1.17276
+},
+{
+"name": "Carretera de la Ñora",
+"place": "neighbourhood",
+"lat": 37.98877,
+"lon": -1.16212
+},
+{
+"name": "Las Barracas",
+"place": "neighbourhood",
+"lat": 37.96354,
+"lon": -1.14425
+},
+{
+"name": "Torre Pollo",
+"place": "neighbourhood",
+"lat": 37.9569,
+"lon": -1.14597
+},
+{
+"name": "Barrio de la Victoria",
+"place": "neighbourhood",
+"lat": 37.9502,
+"lon": -1.1525
+},
+{
+"name": "La Gloria",
+"place": "neighbourhood",
+"lat": 38.0067,
+"lon": -1.10416
+},
+{
+"name": "La Cruz",
+"place": "neighbourhood",
+"lat": 38.01266,
+"lon": -1.08338
+},
+{
+"name": "Barrio de los Arocas",
+"place": "neighbourhood",
+"lat": 37.99532,
+"lon": -1.09178
+},
+{
+"name": "Ermita de los Remedios",
+"place": "neighbourhood",
+"lat": 37.99554,
+"lon": -1.09604
+},
+{
+"name": "El Canute",
+"place": "neighbourhood",
+"lat": 37.9844,
+"lon": -1.086
+},
+{
+"name": "Rincón de los Ciegos",
+"place": "neighbourhood",
+"lat": 37.97339,
+"lon": -1.10013
+},
+{
+"name": "Casas Nuevas",
+"place": "neighbourhood",
+"lat": 37.96474,
+"lon": -1.07706
+},
+{
+"name": "San José de La Montaña",
+"place": "neighbourhood",
+"lat": 37.96027,
+"lon": -1.07827
+},
+{
+"name": "Senda de Granada",
+"place": "neighbourhood",
+"lat": 38.00532,
+"lon": -1.14177
+},
+{
+"name": "Torre Alcayna",
+"place": "neighbourhood",
+"lat": 38.01861,
+"lon": -1.14033
+},
+{
+"name": "Senda de Granada",
+"place": "neighbourhood",
+"lat": 38.01011,
+"lon": -1.13292
+},
+{
+"name": "Puente de la Portada",
+"place": "neighbourhood",
+"lat": 38.01118,
+"lon": -1.12067
+},
+{
+"name": "Camino Viejo de Casillas",
+"place": "neighbourhood",
+"lat": 38.00412,
+"lon": -1.10708
+},
+{
+"name": "San Bartolomé",
+"place": "neighbourhood",
+"lat": 37.98533,
+"lon": -1.13102
+},
+{
+"name": "Mirador de Agridulce",
+"place": "neighbourhood",
+"lat": 38.02003,
+"lon": -1.17375
+},
+{
+"name": "Llano de Brujas",
+"place": "suburb",
+"lat": 38.00621,
+"lon": -1.0713
+},
+{
+"name": "Casas Carril Parada - Ronda Sur",
+"place": "neighbourhood",
+"lat": 37.96995,
+"lon": -1.13114
+}
+]
