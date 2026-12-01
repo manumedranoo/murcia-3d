@@ -146,8 +146,10 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     <div class="chips" role="group" aria-labelledby="lbl-color">
       <button class="chip mode" id="m-natural" data-mode="natural" aria-pressed="true">Natural</button>
       <button class="chip mode" id="m-renta" data-mode="renta" aria-pressed="false">Renta</button>
-      <button class="chip mode" id="m-alquiler" data-mode="alquiler" aria-pressed="false">Alquiler</button>
-      <button class="chip mode" id="m-venta" data-mode="venta" aria-pressed="false">Venta</button>
+      <button class="chip mode" id="m-alquiler" data-mode="alquiler" aria-pressed="false" title="Contratos declarados a Hacienda (SERPAVI)">Alquiler (contratos)</button>
+      <button class="chip mode" id="m-venta" data-mode="venta" aria-pressed="false" title="Compraventas ante notario">Venta (notarías)</button>
+      <button class="chip mode" id="m-ofventa" data-mode="ofventa" aria-pressed="false" title="Precio pedido en los anuncios de Fotocasa">Venta (anuncios)</button>
+      <button class="chip mode" id="m-ofalq" data-mode="ofalq" aria-pressed="false" title="Precio pedido en los anuncios de Fotocasa">Alquiler (anuncios)</button>
       <button class="chip mode" id="m-anio" data-mode="anio" aria-pressed="false">Año</button>
       <button class="chip mode" id="m-uso" data-mode="uso" aria-pressed="false">Uso</button>
       <button class="chip mode" id="m-plantas" data-mode="plantas" aria-pressed="false">Plantas</button>
@@ -170,7 +172,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
     Datos: <a href="https://www.catastro.hacienda.gob.es/webinspire/index.html" target="_blank" rel="noopener">Catastro INSPIRE</a> (nov. 2025) ·
     <a href="https://www.ine.es/dynt3/inebase/index.htm?padre=12385" target="_blank" rel="noopener">INE, Atlas de renta</a> (2024) ·
     <a href="https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi" target="_blank" rel="noopener">MIVAU, SERPAVI</a> (alquiler 2024) ·
-    <a href="https://www.penotariado.com/inmobiliario/buscador-precio-vivienda" target="_blank" rel="noopener">Notariado</a> (venta, últimos 12 meses) · Nombres de edificios: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>.
+    <a href="https://www.penotariado.com/inmobiliario/buscador-precio-vivienda" target="_blank" rel="noopener">Notariado</a> (venta, últimos 12 meses) · <a href="https://www.fotocasa.es/es/indice-precio-vivienda/murcia-capital/todas-las-zonas" target="_blank" rel="noopener">Índice de Fotocasa</a> (anuncios, nov. 2026) · Nombres de edificios y límites de pedanías: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>.
     <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">Ortofoto PNOA</a> © IGN. Altura estimada por plantas.
   </div>
   </div>
@@ -186,6 +188,8 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
   const ORTO = "https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}";
   const TERRAIN = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
   const START = { center: [-1.1307, 37.9862], zoom: 15.6, pitch: 66, bearing: -24 };
+
+  const SECC = {};   // datos de cada sección censal, por código INE
 
   // ---------- Paletas ----------
   const NODATA = "#b9bfba";
@@ -214,6 +218,18 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       stops: [[0, "#f6e8e3"], [800, "#efc6b6"], [1100, "#e09d8a"], [1400, "#c97366"], [1700, "#a94f55"], [2000, "#7e3349"], [2300, "#4c2040"]],
       labels: ["Menos de 800 €", "800 – 1.100 €", "1.100 – 1.400 €", "1.400 – 1.700 €", "1.700 – 2.000 €", "2.000 – 2.300 €", "2.300 € o más"],
       note: "Precio medio por metro cuadrado de las compraventas de vivienda ante notario en los últimos 12 meses, por código postal (Notariado). Media del municipio: 1.511 €/m²."
+    },
+    ofventa: {
+      title: "Venta en anuncios, €/m² (nov. 2026)", prop: "of_venta_m2", seccProp: "of_venta_m2", bySecc: true, resid: true,
+      stops: [[0, "#f6e8e3"], [1000, "#efc6b6"], [1300, "#e09d8a"], [1600, "#c97366"], [1900, "#a94f55"], [2300, "#7e3349"], [2800, "#4c2040"]],
+      labels: ["Menos de 1.000 €", "1.000 – 1.300 €", "1.300 – 1.600 €", "1.600 – 1.900 €", "1.900 – 2.300 €", "2.300 – 2.800 €", "2.800 € o más"],
+      note: "Precio que piden los vendedores (mediana de los anuncios de Fotocasa) en cada barrio o pedanía, noviembre de 2026. Suele ser más alto que el precio final escriturado. Los límites de cada barrio son aproximados. Media del municipio: 1.733 €/m²."
+    },
+    ofalq: {
+      title: "Alquiler en anuncios, €/m² al mes (nov. 2026)", prop: "of_alq_m2", seccProp: "of_alq_m2", bySecc: true, resid: true,
+      stops: [[0, "#eef0d9"], [8.5, "#cfe0b8"], [9, "#9ccaa5"], [9.5, "#5fae9b"], [10, "#2f8a8f"], [11, "#215f7a"], [12, "#1d3557"]],
+      labels: ["Menos de 8,5 €", "8,5 – 9 €", "9 – 9,5 €", "9,5 – 10 €", "10 – 11 €", "11 – 12 €", "12 € o más"],
+      note: "Alquiler que se pide en los anuncios de Fotocasa (mediana por barrio o pedanía, noviembre de 2026). En las pedanías con pocos anuncios Fotocasa da el mismo valor a varias zonas. Un piso de 90 m² a 10 €/m² son 900 € al mes."
     },
     anio: {
       title: "Año de construcción", prop: "anio",
@@ -246,9 +262,16 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       m.cats.forEach(([k, c]) => e.push(k, c));
       e.push(NODATA); return e;
     }
-    const step = ["step", ["to-number", ["get", prop], -1], NODATA];
+    // Los precios de anuncios no van en las teselas: se buscan por la sección censal del edificio
+    let val = ["to-number", ["get", prop], -1], has = ["has", prop];
+    if (m.bySecc && !propOverride) {
+      const pairs = Object.entries(SECC).filter(([, s]) => s[prop] != null);
+      val = pairs.length ? ["match", ["get", "secc"], ...pairs.flatMap(([k, s]) => [k, s[prop]]), -1] : -1;
+      has = true;
+    }
+    const step = ["step", val, NODATA];
     m.stops.forEach(([v, c]) => step.push(v, c));
-    const e = ["case", ["has", prop], step, NODATA];
+    const e = ["case", has, step, NODATA];
     // Precios de vivienda: solo en edificios de uso residencial
     return (m.resid && !propOverride) ? ["case", ["==", ["get", "uso"], "residential"], e, NORESID] : e;
   }
@@ -304,7 +327,6 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
   const USO = Object.fromEntries(MODES.uso.cats.map(([k, , l]) => [k, l]));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const card = document.getElementById("card");
-  const SECC = {};   // datos de cada sección censal, por código INE
   const fmtM2 = (n, d = 0) => n == null ? "—" : Number(n).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }) + " €/m²";
   function showCard(html) { card.innerHTML = html; card.hidden = false; card.querySelector(".close").onclick = () => cerrarFicha(); }
   // Cierra la ficha; si se había acercado a un edificio, vuelve a la vista de antes
@@ -348,7 +370,8 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         ${secc && p.uso === "residential" ? `<dt>Evolución renta 2020–2024</dt><dd>${secc}</dd>` : ""}
         ${p.uso === "residential" ? `<dt>Alquiler sección (2024)</dt><dd>${p.alq_m2 != null ? fmtM2(p.alq_m2, 1) + "/mes" : "—"}</dd>
         ${s.alq_mes ? `<dt>Alquiler mensual típico</dt><dd>${fmtE(s.alq_mes)}</dd>` : ""}
-        <dt>Venta${s.cp ? " (CP " + esc(s.cp) + ")" : ""}</dt><dd>${fmtM2(p.venta_m2)}</dd>` : `<dt>Precio de vivienda</dt><dd>Solo en edificios residenciales</dd>`}
+        <dt>Venta${s.cp ? " (CP " + esc(s.cp) + ")" : ""}</dt><dd>${fmtM2(p.venta_m2)}</dd>
+        ${s.of_barrio ? `<dt>Anuncios en ${esc(s.of_barrio)}</dt><dd>${fmtM2(s.of_venta_m2)} venta<br>${fmtM2(s.of_alq_m2, 1)}/mes alquiler</dd>` : ""}` : `<dt>Precio de vivienda</dt><dd>Solo en edificios residenciales</dd>`}
       </dl>
       <div class="links">
         ${sv ? `<a class="ext" href="${sv}" target="_blank" rel="noopener">Ver en Street View ↗</a>` : ""}
@@ -370,6 +393,9 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
         ${p.alq_m2_20 ? `<dt>Alquiler 2020</dt><dd>${fmtM2(p.alq_m2_20, 1)}/mes</dd>` : ""}
         ${p.alq_mes ? `<dt>Alquiler mensual típico</dt><dd>${fmtE(p.alq_mes)}</dd>` : ""}
         <dt>Venta (CP ${esc(p.cp || "—")})</dt><dd>${fmtM2(p.venta_m2)}</dd>
+        ${p.of_barrio ? `<dt>Barrio (Fotocasa)</dt><dd>${esc(p.of_barrio)}</dd>
+        <dt>Venta en anuncios</dt><dd>${fmtM2(p.of_venta_m2)}</dd>
+        <dt>Alquiler en anuncios</dt><dd>${fmtM2(p.of_alq_m2, 1)}/mes</dd>` : ""}
       </dl>`;
   }
 
@@ -414,7 +440,10 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       }
 
       map.addSource("secciones", { type: "geojson", data: "data/secciones_renta.geojson" });
-      fetch("data/secciones_renta.geojson").then(r => r.json()).then(g => g.features.forEach(f => { SECC[f.properties.CUSEC] = f.properties; })).catch(() => {});
+      fetch("data/secciones_renta.geojson").then(r => r.json()).then(g => {
+        g.features.forEach(f => { SECC[f.properties.CUSEC] = f.properties; });
+        if (MODES[mode].bySecc && map.getLayer("edif")) map.setPaintProperty("edif", "fill-extrusion-color", colorExpr(mode));
+      }).catch(() => {});
       map.addLayer({ id: "secc-fill", type: "fill", source: "secciones",
         paint: { "fill-color": colorExpr("renta", "neta_pers_2024") } }, firstLabel);
       map.addLayer({ id: "secc-line", type: "line", source: "secciones",
@@ -461,7 +490,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-data); font-size: 13p
       b.addEventListener("click", () => setBase(b.dataset.base));
     });
 
-    // Los datos por sección se ven en vista lejana; de cerca solo en Renta, Alquiler y Venta
+    // Los datos por sección se ven en vista lejana; de cerca solo en los modos de renta y precios
     function updateSecc() {
       if (!map.getLayer("secc-fill")) return;
       const show = document.getElementById("t-secc").checked;

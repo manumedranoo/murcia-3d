@@ -29,3 +29,14 @@ Los edificios representativos (catedral, estadios, hospitales, colegios, iglesia
 
 ## Pendiente
 - Límites de barrios y pedanías.
+
+## Precios de oferta (anuncios de portales, añadidos el 01/12/2026)
+| Dato | Detalle | Fuente |
+|---|---|---|
+| Venta y alquiler en anuncios | Mediana del precio pedido en los anuncios, €/m² (venta) y €/m² al mes (alquiler), para 80 barrios y pedanías de Murcia, noviembre de 2026 | Fotocasa, *Índice de precio de la vivienda* (https://www.fotocasa.es/es/indice-precio-vivienda/murcia-capital/todas-las-zonas). Se leen sus páginas públicas de distrito una vez al mes (10 páginas); no se descargan anuncios uno a uno. Valores en `datos/fotocasa_barrios.json` |
+| Límites de pedanías | Límites administrativos (admin_level 9 y 10) | © colaboradores de OpenStreetMap (ODbL), `datos/limites_osm.geojson`, 01/12/2026 |
+| Centro de cada barrio urbano | Puntos `place=neighbourhood` | © colaboradores de OpenStreetMap, `datos/barrios_osm_puntos.json` |
+
+Fotocasa no publica los límites de sus barrios, así que `scripts/05_precios_portales.py` asigna cada sección censal a una zona: en pedanías, por el límite de OpenStreetMap; en el casco urbano y Santiago y Zaraiche, al barrio con el centro más cercano. Juan Carlos I, Juan de Borbón y Ronda Sur no tienen punto en OSM y se sitúan a mano sobre su avenida. El reparto queda en `datos/secc_barrio_fotocasa.json` para revisarlo.
+Campos nuevos en `secciones_renta.geojson`: `of_barrio`, `of_venta_m2`, `of_alq_m2`. Los edificios no llevan estos campos: la web los colorea por su sección (`secc`), así que no hace falta regenerar las teselas.
+Limitaciones: es precio pedido, no precio final (suele estar por encima); en zonas con pocos anuncios Fotocasa repite el valor de zonas vecinas (sobre todo en alquiler). Baños y Mendigo, Barqueros, Carrascoy, Gea y Truyols y Los Martínez del Puerto tienen precio pero ninguna sección cae en ellas. Para actualizar: copiar los nuevos valores en `datos/fotocasa_barrios.json` y ejecutar `python3 scripts/05_precios_portales.py`.

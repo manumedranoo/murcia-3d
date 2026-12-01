@@ -1,0 +1,528 @@
+{
+ "fuente": "Fotocasa, Índice de precio de la vivienda (https://www.fotocasa.es/es/indice-precio-vivienda/murcia-capital/todas-las-zonas). Mediana del precio pedido en los anuncios de Fotocasa, €/m² (venta) y €/m² al mes (alquiler).",
+ "mes": "2026-11",
+ "consultado": "2026-12-01",
+ "municipio": {
+  "venta_m2": 1733,
+  "alq_m2": null
+ },
+ "distritos": {
+  "norte": {
+   "nombre": "Norte",
+   "venta_m2": 2809.1,
+   "alq_m2": 10.4
+  },
+  "pedanias-norte": {
+   "nombre": "Pedanías Norte",
+   "venta_m2": 1304.91,
+   "alq_m2": 8.82
+  },
+  "sur": {
+   "nombre": "Sur",
+   "venta_m2": 1607.45,
+   "alq_m2": 9.69
+  },
+  "pedanias-este": {
+   "nombre": "Pedanías Este",
+   "venta_m2": 1135.35,
+   "alq_m2": 8.8
+  },
+  "centro": {
+   "nombre": "Centro",
+   "venta_m2": 2313.15,
+   "alq_m2": 10.26
+  },
+  "campo-de-murcia": {
+   "nombre": "Campo de Murcia",
+   "venta_m2": 3013.16,
+   "alq_m2": 10.35
+  },
+  "pedanias-oeste": {
+   "nombre": "Pedanías Oeste",
+   "venta_m2": 1186.45,
+   "alq_m2": 8.14
+  }
+ },
+ "barrios": {
+  "albatalia": {
+   "nombre": "Albatalia",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1234.88,
+   "alq_m2": 12.71
+  },
+  "alberca": {
+   "nombre": "Alberca",
+   "distrito": "pedanias-este",
+   "venta_m2": 1618.48,
+   "alq_m2": 9.03
+  },
+  "algezares": {
+   "nombre": "Algezares",
+   "distrito": "pedanias-este",
+   "venta_m2": 1332.12,
+   "alq_m2": 9.42
+  },
+  "aljucer": {
+   "nombre": "Aljucer",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1081.7,
+   "alq_m2": 12.31
+  },
+  "alquerias": {
+   "nombre": "Alquerías",
+   "distrito": "pedanias-este",
+   "venta_m2": 942.46,
+   "alq_m2": 10.59
+  },
+  "banos-y-mendigo": {
+   "nombre": "Baños y Mendigo",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 3713.33,
+   "alq_m2": 10.6
+  },
+  "barqueros": {
+   "nombre": "Barqueros",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 2207.43,
+   "alq_m2": 9.25
+  },
+  "barrio-del-progreso": {
+   "nombre": "Barrio del Progreso",
+   "distrito": "pedanias-este",
+   "venta_m2": 1329.22,
+   "alq_m2": 10.59
+  },
+  "barriomar-la-purisima": {
+   "nombre": "Barriomar - La Purísima",
+   "distrito": "sur",
+   "venta_m2": 999.96,
+   "alq_m2": 10.46
+  },
+  "beniajan": {
+   "nombre": "Beniaján",
+   "distrito": "pedanias-este",
+   "venta_m2": 975.84,
+   "alq_m2": 10.59
+  },
+  "cabezo-de-torres": {
+   "nombre": "Cabezo de Torres",
+   "distrito": "pedanias-norte",
+   "venta_m2": 1084.9,
+   "alq_m2": 9.42
+  },
+  "canada-hermosa": {
+   "nombre": "Cañada Hermosa",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 3333.0,
+   "alq_m2": 12.0
+  },
+  "canadas-de-san-pedro": {
+   "nombre": "Cañadas de San Pedro",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 1582.16,
+   "alq_m2": 11.28
+  },
+  "carrascoy-la-murta": {
+   "nombre": "Carrascoy - La Murta",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 1617.65,
+   "alq_m2": 10.6
+  },
+  "casillas": {
+   "nombre": "Casillas",
+   "distrito": "pedanias-este",
+   "venta_m2": 1299.39,
+   "alq_m2": 9.73
+  },
+  "churra": {
+   "nombre": "Churra",
+   "distrito": "pedanias-norte",
+   "venta_m2": 2170.41,
+   "alq_m2": 8.33
+  },
+  "cobatillas": {
+   "nombre": "Cobatillas",
+   "distrito": "pedanias-norte",
+   "venta_m2": 802.91,
+   "alq_m2": 9.42
+  },
+  "corvera": {
+   "nombre": "Corvera",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 2405.16,
+   "alq_m2": 11.28
+  },
+  "el-carmen": {
+   "nombre": "El Carmen",
+   "distrito": "sur",
+   "venta_m2": 1831.15,
+   "alq_m2": 10.12
+  },
+  "el-esparragal": {
+   "nombre": "El Esparragal",
+   "distrito": "pedanias-norte",
+   "venta_m2": 1006.94,
+   "alq_m2": 9.42
+  },
+  "el-palmar": {
+   "nombre": "El Palmar",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1123.58,
+   "alq_m2": 8.9
+  },
+  "el-puntal": {
+   "nombre": "El Puntal",
+   "distrito": "pedanias-norte",
+   "venta_m2": 1398.59,
+   "alq_m2": 9.54
+  },
+  "el-raal": {
+   "nombre": "El Raal",
+   "distrito": "pedanias-este",
+   "venta_m2": 706.52,
+   "alq_m2": 9.73
+  },
+  "el-ranero": {
+   "nombre": "El Ranero",
+   "distrito": "norte",
+   "venta_m2": 1887.29,
+   "alq_m2": 9.21
+  },
+  "era-alta": {
+   "nombre": "Era Alta",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 936.8,
+   "alq_m2": 12.31
+  },
+  "espinardo": {
+   "nombre": "Espinardo",
+   "distrito": "pedanias-norte",
+   "venta_m2": 1169.74,
+   "alq_m2": 8.35
+  },
+  "garres-y-lages": {
+   "nombre": "Garres y Lages",
+   "distrito": "pedanias-este",
+   "venta_m2": 1123.22,
+   "alq_m2": 10.59
+  },
+  "gea-y-truyols": {
+   "nombre": "Gea y Truyols",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 1659.24,
+   "alq_m2": 11.28
+  },
+  "guadalupe": {
+   "nombre": "Guadalupe",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1798.52,
+   "alq_m2": 8.48
+  },
+  "infante-juan-manuel": {
+   "nombre": "Infante Juan Manuel",
+   "distrito": "sur",
+   "venta_m2": 1623.36,
+   "alq_m2": 9.49
+  },
+  "javali-nuevo": {
+   "nombre": "Javalí Nuevo",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1070.34,
+   "alq_m2": 12.31
+  },
+  "javali-viejo": {
+   "nombre": "Javalí Viejo",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1069.01,
+   "alq_m2": 9.25
+  },
+  "jeronimo-y-avileses": {
+   "nombre": "Jerónimo y Avileses",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 2336.07,
+   "alq_m2": 9.42
+  },
+  "juan-carlos-i": {
+   "nombre": "Juan Carlos I",
+   "distrito": "norte",
+   "venta_m2": 3256.25,
+   "alq_m2": 9.68
+  },
+  "juan-de-borbon": {
+   "nombre": "Juan de Borbón",
+   "distrito": "norte",
+   "venta_m2": 2244.49,
+   "alq_m2": 10.81
+  },
+  "la-arboleja": {
+   "nombre": "La Arboleja",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1874.19,
+   "alq_m2": 9.25
+  },
+  "la-catedral": {
+   "nombre": "La Catedral",
+   "distrito": "centro",
+   "venta_m2": 3437.49,
+   "alq_m2": 10.64
+  },
+  "la-fama": {
+   "nombre": "La Fama",
+   "distrito": "centro",
+   "venta_m2": 1051.89,
+   "alq_m2": 9.94
+  },
+  "la-flota": {
+   "nombre": "La Flota",
+   "distrito": "norte",
+   "venta_m2": 2378.05,
+   "alq_m2": 9.17
+  },
+  "la-nora": {
+   "nombre": "La Ñora",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1820.42,
+   "alq_m2": 8.42
+  },
+  "la-paz": {
+   "nombre": "La Paz",
+   "distrito": "centro",
+   "venta_m2": 1262.11,
+   "alq_m2": 9.12
+  },
+  "la-raya": {
+   "nombre": "La Raya",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 968.84,
+   "alq_m2": 9.25
+  },
+  "llano-de-brujas": {
+   "nombre": "Llano de Brujas",
+   "distrito": "pedanias-este",
+   "venta_m2": 787.63,
+   "alq_m2": 9.42
+  },
+  "lobosillo": {
+   "nombre": "Lobosillo",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 1049.85,
+   "alq_m2": 10.6
+  },
+  "los-dolores": {
+   "nombre": "Los Dolores",
+   "distrito": "pedanias-este",
+   "venta_m2": 1631.48,
+   "alq_m2": 9.73
+  },
+  "los-martinez-del-puerto": {
+   "nombre": "Los Martinez del Puerto",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 961.07,
+   "alq_m2": 11.28
+  },
+  "los-ramos": {
+   "nombre": "Los Ramos",
+   "distrito": "pedanias-este",
+   "venta_m2": 866.17,
+   "alq_m2": 10.59
+  },
+  "monteagudo": {
+   "nombre": "Monteagudo",
+   "distrito": "pedanias-norte",
+   "venta_m2": 732.59,
+   "alq_m2": 9.42
+  },
+  "nonduermas": {
+   "nombre": "Nonduermas",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 889.47,
+   "alq_m2": 12.71
+  },
+  "puebla-de-soto": {
+   "nombre": "Puebla de Soto",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1090.64,
+   "alq_m2": 12.71
+  },
+  "puente-tocinos": {
+   "nombre": "Puente Tocinos",
+   "distrito": "pedanias-este",
+   "venta_m2": 1208.69,
+   "alq_m2": 9.42
+  },
+  "rincon-de-beniscornia": {
+   "nombre": "Rincón de Beniscornia",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 726.45,
+   "alq_m2": 9.25
+  },
+  "rincon-de-seca": {
+   "nombre": "Rincón de Seca",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1129.33,
+   "alq_m2": 9.25
+  },
+  "ronda-sur": {
+   "nombre": "Ronda Sur",
+   "distrito": "sur",
+   "venta_m2": 2319.49,
+   "alq_m2": 12.75
+  },
+  "san-andres-san-antolin": {
+   "nombre": "San Andrés - San Antolín",
+   "distrito": "centro",
+   "venta_m2": 1693.42,
+   "alq_m2": 10.71
+  },
+  "san-anton": {
+   "nombre": "San Antón",
+   "distrito": "centro",
+   "venta_m2": 2342.16,
+   "alq_m2": 9.45
+  },
+  "san-benito-patino": {
+   "nombre": "San Benito - Patiño",
+   "distrito": "pedanias-este",
+   "venta_m2": 1544.16,
+   "alq_m2": 9.42
+  },
+  "san-gines": {
+   "nombre": "San Ginés",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 778.31,
+   "alq_m2": 12.71
+  },
+  "san-jose-de-la-vega": {
+   "nombre": "San José de la Vega",
+   "distrito": "pedanias-este",
+   "venta_m2": 850.9,
+   "alq_m2": 9.73
+  },
+  "san-juan": {
+   "nombre": "San Juan",
+   "distrito": "centro",
+   "venta_m2": 2131.85,
+   "alq_m2": 10.09
+  },
+  "san-lorenzo": {
+   "nombre": "San Lorenzo",
+   "distrito": "centro",
+   "venta_m2": 2694.96,
+   "alq_m2": 10.9
+  },
+  "san-miguel": {
+   "nombre": "San Miguel",
+   "distrito": "centro",
+   "venta_m2": 3390.09,
+   "alq_m2": 10.62
+  },
+  "san-nicolas": {
+   "nombre": "San Nicolás",
+   "distrito": "centro",
+   "venta_m2": 2568.31,
+   "alq_m2": 9.4
+  },
+  "san-pedro": {
+   "nombre": "San Pedro",
+   "distrito": "centro",
+   "venta_m2": 2853.96,
+   "alq_m2": 11.22
+  },
+  "san-pio-x": {
+   "nombre": "San Pio X",
+   "distrito": "sur",
+   "venta_m2": 1844.93,
+   "alq_m2": 10.46
+  },
+  "sangonera-la-seca": {
+   "nombre": "Sangonera la Seca",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1122.0,
+   "alq_m2": 12.0
+  },
+  "sangonera-la-verde": {
+   "nombre": "Sangonera la Verde",
+   "distrito": "pedanias-oeste",
+   "venta_m2": 1289.36,
+   "alq_m2": 12.31
+  },
+  "santa-catalina-san-bartolome": {
+   "nombre": "Santa Catalina - San Bartolomé",
+   "distrito": "centro",
+   "venta_m2": 3579.53,
+   "alq_m2": 12.96
+  },
+  "santa-cruz": {
+   "nombre": "Santa Cruz",
+   "distrito": "pedanias-este",
+   "venta_m2": 759.49,
+   "alq_m2": 9.42
+  },
+  "santa-eulalia": {
+   "nombre": "Santa Eulalia",
+   "distrito": "centro",
+   "venta_m2": 2411.54,
+   "alq_m2": 10.62
+  },
+  "santa-maria-de-gracia": {
+   "nombre": "Santa María de Gracia",
+   "distrito": "norte",
+   "venta_m2": 2659.09,
+   "alq_m2": 11.11
+  },
+  "santiago-el-mayor": {
+   "nombre": "Santiago el Mayor",
+   "distrito": "sur",
+   "venta_m2": 1304.48,
+   "alq_m2": 10.46
+  },
+  "santo-angel": {
+   "nombre": "Santo Angel",
+   "distrito": "pedanias-este",
+   "venta_m2": 1823.53,
+   "alq_m2": 10.59
+  },
+  "sucina": {
+   "nombre": "Sucina",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 3003.89,
+   "alq_m2": 11.28
+  },
+  "torreaguera": {
+   "nombre": "Torreagüera",
+   "distrito": "pedanias-este",
+   "venta_m2": 865.08,
+   "alq_m2": 10.59
+  },
+  "valladolises-y-lo-jurado": {
+   "nombre": "Valladolises y Lo Jurado",
+   "distrito": "campo-de-murcia",
+   "venta_m2": 1617.65,
+   "alq_m2": 10.6
+  },
+  "vistabella": {
+   "nombre": "Vistabella",
+   "distrito": "centro",
+   "venta_m2": 1365.05,
+   "alq_m2": 9.12
+  },
+  "vistalegre": {
+   "nombre": "Vistalegre",
+   "distrito": "norte",
+   "venta_m2": 2870.54,
+   "alq_m2": 10.0
+  },
+  "zarandona": {
+   "nombre": "Zarandona",
+   "distrito": "pedanias-este",
+   "venta_m2": 2785.71,
+   "alq_m2": 9.42
+  },
+  "zeneta": {
+   "nombre": "Zeneta",
+   "distrito": "pedanias-este",
+   "venta_m2": 875.45,
+   "alq_m2": 10.59
+  }
+ }
+}
